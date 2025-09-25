@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>إدخال بيانات Excel</title>
+</head>
+<body style="font-family: Arial; text-align: center; margin: 50px;">
+  <h2>📊 إدخال البيانات</h2>
+  <input type="text" id="type" placeholder="النوع"><br><br>
+  <input type="text" id="name" placeholder="الاسم"><br><br>
+  <input type="number" id="amount" placeholder="المبلغ"><br><br>
+  <button onclick="saveData()">إضافة</button>
+  <br><br>
+  <a href="/download">⬇️ تنزيل الملف</a>
+
+  <script>
+    async function saveData() {
+      const type = document.getElementById("type").value;
+      const name = document.getElementById("name").value;
+      const amount = document.getElementById("amount").value;
+      if(!type || !name || !amount){ alert("املأ جميع الحقول"); return; }
+
+      const res = await fetch("/save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type, name, amount })
+      });
+      const data = await res.json();
+      alert(data.message || "تم الحفظ");
+      document.getElementById("type").value = "";
+      document.getElementById("name").value = "";
+      document.getElementById("amount").value = "";
+    }
+  </script>
+</body>
+</html>
